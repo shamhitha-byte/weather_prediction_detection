@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chennai Weather Prediction | AI Weather Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌦️ Chennai Weather Prediction</h1>
+
+        <p>AI-Powered Weather Forecasting Dashboard</p>
+
+        <form action="/predict" method="POST">
+
+            <label for="tavg">Average Temperature (°C)</label>
+            <input type="number" id="tavg" name="tavg"
+                   step="any" value="28.5" required>
+
+            <label for="tmin">Minimum Temperature (°C)</label>
+            <input type="number" id="tmin" name="tmin"
+                   step="any" value="24" required>
+
+            <label for="tmax">Maximum Temperature (°C)</label>
+            <input type="number" id="tmax" name="tmax"
+                   step="any" value="33" required>
+
+            <label for="prcp">Today's Rainfall (mm)</label>
+            <input type="number" id="prcp" name="prcp"
+                   step="any" value="2" min="0" required>
+
+            <button type="submit">Predict Weather →</button>
+
+        </form>
+
+        {% if temperature is defined %}
+
+        <div class="result">
+
+            <h2>🌤️ Prediction Results</h2>
+
+            <h3>Tomorrow's Maximum Temperature</h3>
+            <h1>{{ temperature }} °C</h1>
+
+            <h3>Rainfall Prediction</h3>
+            <p>{{ rain_result }}</p>
+
+            <h3>Rain Probability</h3>
+            <p>{{ probability }} %</p>
+
+        </div>
+
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
